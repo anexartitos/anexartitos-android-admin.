@@ -1,10 +1,11 @@
-name: Build Anexartitos Android APK
+name: Build Anexartitos Android APK v1.1
 
 on:
   push:
     branches: [main]
     paths:
       - 'source-archive/**'
+      - 'editor-v2/**'
       - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
@@ -26,6 +27,8 @@ jobs:
           cat source-archive/part-*.txt | tr -d '\n\r ' | base64 -d | tar -xJf -
           test -f app/src/main/java/gr/anexartitos/admin/MainActivity.java
           test -f app/build.gradle
+          cp -r editor-v2/app/. app/
+          test -f app/src/main/java/gr/anexartitos/admin/DocxImporter.java
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
